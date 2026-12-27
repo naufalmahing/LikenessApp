@@ -1,26 +1,19 @@
-import Image from "next/image";
-import ProfileCard from "./card/profile-card";
-import { fetchProfiles } from "./lib/data";
 import Title from "./title";
+import ProfileCardContainer from "./card/profile-card-container";
+import { Suspense } from "react";
 
-export default async function Home() {
-  const profiles = await fetchProfiles(); // this is type ProfileProps[]
-
-  console.log(profiles);
+export default function Home() {
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <Title name="Likeness" />
-
-      <div>
-        <ul>
-
-          {profiles.map((profile) => (
-              <ProfileCard key={ profile.id } profile={ profile }/>
-          ))}
-
-        </ul>
+    <div className="flex m-3 flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
+      <div className="flex items-center justify-center w-full outline-2">
+        <Title name="Likeness" />
       </div>
+      
+      <Suspense fallback={ <p>Loading card...</p> }>
+        <ProfileCardContainer />
+      </Suspense>
+      
     </div>
   );
 }
